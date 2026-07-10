@@ -1,0 +1,146 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdfbf7; /* Ubah ke Putih Gading/Krem */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: #4e342e; /* Text jadi coklat tua gelap */
+}
+
+.payment-card {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 12px;
+  /* Shadow diberi sedikit nuansa coklat */
+  box-shadow: 0 4px 15px rgba(93, 64, 55, 0.1);
+  text-align: center;
+  border: 1px solid #efebe9;
+}
+
+h3 {
+  color: #3e2723; /* Coklat Sangat Tua */
+  margin-top: 0;
+}
+
+/* Box Total Bayar - Nuansa Elegan */
+.amount-box {
+  background-color: #efebe9; /* Coklat Abu-abu sangat muda */
+  color: #5d4037; /* Coklat Tua */
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border: 1px solid #d7ccc8;
+}
+
+.amount-box p {
+  margin: 0;
+  font-size: 14px;
+  color: #795548; /* Coklat sedang */
+}
+
+.amount-box .price {
+  font-size: 28px;
+  font-weight: bold;
+  display: block;
+  margin-top: 5px;
+  color: #3e2723; /* Harga ditebalkan dengan coklat gelap */
+}
+
+/* Box Info Bank - Nuansa Gold/Krem */
+.bank-info {
+  background: #fff8e1; /* Kuning Krem lembut */
+  border: 1px dashed #ca9b52; /* Gold kecoklatan */
+  padding: 15px;
+  border-radius: 8px;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.bank-info h4 {
+  margin-top: 0;
+  color: #ef6c00; /* Orange bata */
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.bank-info p {
+  margin: 5px 0;
+  color: #5d4037;
+  font-size: 15px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #d7ccc8; /* Garis pemisah coklat muda */
+  margin: 25px 0;
+}
+
+.upload-section h4 {
+  font-size: 16px;
+  color: #4e342e;
+  margin-bottom: 15px;
+}
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: #fafafa;
+  border: 1px solid #a1887f; /* Border input coklat muda */
+  border-radius: 5px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  color: #5d4037;
+}
+
+/* TOMBOL UTAMA - COKLAT */
+button {
+  background-color: #8d6e63; /* Coklat Susu/Kayu */
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s;
+  font-weight: 600;
+}
+
+button:hover {
+  background-color: #6d4c41; /* Coklat lebih gelap saat hover */
+}
+
+.back-link {
+  display: block;
+  margin-top: 15px;
+  color: #8d6e63;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: #3e2723; /* Gelap saat dihover */
+  text-decoration: underline;
+}
+
+/* --- TAMBAHAN KHUSUS HP (MEDIA QUERY) --- */
+@media (max-width: 500px) {
+  .payment-card {
+    width: 90%;
+    padding: 20px;
+    margin: 20px auto;
+  }
+
+  .amount-box .price {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+}

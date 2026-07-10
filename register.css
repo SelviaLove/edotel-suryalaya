@@ -1,0 +1,479 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+/* ================================================= */
+/* 2. GLOBAL RESET & BASE STYLES */
+/* ================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-dark: #3b2f2d; /* Cokelat Tua / Primary */
+  --color-medium: #a07a51; /* Cokelat Sedang / Accent */
+  --color-light: #e9e5de; /* Cokelat Muda / Card Background */
+  --color-bg: #f7f3ed;
+  --color-text: #444;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.content-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+/* --- Tombol Umum --- */
+a.btn-main {
+  display: inline-block;
+  background-color: var(--color-medium);
+  color: white;
+  padding: 10px 25px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+a.btn-main:hover {
+  background-color: #7b5d3c;
+  transform: translateY(-2px);
+}
+
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-dark);
+  color: white;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo img,
+.mobile-back-logo img {
+  height: 45px;
+  width: auto;
+  transition: transform 0.3s;
+}
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+#navbar:not(.auth-page-header) .nav-menu ul {
+  list-style: none;
+  display: flex;
+}
+#navbar .nav-menu ul li {
+  margin-left: 30px;
+}
+#navbar .nav-menu ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 5px 0;
+  position: relative;
+}
+#navbar .nav-menu ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  display: block;
+  margin-top: 5px;
+  background: var(--color-medium);
+  transition: width 0.3s ease;
+}
+#navbar .nav-menu ul li a:hover::after {
+  width: 100%;
+}
+
+/* ================================================= */
+/* 4. HALAMAN UTAMA (index.html) */
+/* ================================================= */
+
+.hero-image-placeholder {
+  height: 500px; /* Sedikit dikecilkan */
+  position: relative;
+}
+.hero-image-placeholder img {
+  opacity: 0.5; /* Gambar lebih transparan */
+}
+.hero-text h1 {
+  font-size: 3.5em;
+  color: white;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+.welcome-text {
+  background-color: var(--color-light);
+  padding: 60px 0;
+  text-align: center;
+}
+.welcome-text h2 {
+  font-size: 2.2em;
+  margin-bottom: 25px;
+}
+
+.fasilitas {
+  padding: 60px 0;
+}
+.fasilitas h3 {
+  margin-bottom: 40px;
+  font-size: 1.8em;
+}
+.fasilitas-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.fasilitas-cards .card {
+  background-color: white; /* Kartu fasilitas lebih putih */
+  padding: 25px 30px;
+  border-radius: 8px;
+  width: 180px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+.fasilitas-cards .card:hover {
+  transform: translateY(-5px);
+}
+.fasilitas-cards .card img {
+  height: 50px;
+  margin-bottom: 15px;
+}
+
+.kamar-section {
+  padding: 80px 0;
+  background-color: var(--color-bg);
+}
+.kamar-section .content-container {
+  display: flex;
+  gap: 70px;
+  align-items: center;
+}
+.kamar-info h3 {
+  font-size: 2.8em;
+}
+.kamar-image-placeholder img {
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+.btn-lihat-kamar {
+  /* Menggunakan gaya tombol umum */
+  background-color: var(--color-medium);
+  padding: 14px 30px;
+  border-radius: 50px; /* Lebih rounded */
+  font-size: 1.1em;
+}
+
+.room-list-container {
+  padding: 40px 0;
+  min-height: 85vh;
+}
+.room-list-content {
+  max-width: 700px; /* Sedikit lebih lebar */
+}
+.room-list-header {
+  font-size: 2em;
+  padding: 10px 0 30px 0;
+}
+.room-card {
+  background-color: white; /* Kartu kamar lebih putih */
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s;
+}
+.room-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.room-card-image {
+  height: 220px;
+}
+.room-card-body {
+  padding: 20px;
+}
+.room-card-body h3 {
+  font-size: 1.4em;
+}
+.btn-pesan-kamar {
+  background-color: var(--color-medium);
+  padding: 10px 25px;
+  border-radius: 50px;
+}
+
+/* ================================================= */
+/* 6. FORMULIR AUTH (Register/Login) */
+/* ================================================= */
+
+.auth-page-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 10px;
+  min-height: 100vh;
+}
+
+/* 6. FORMULIR AUTH (Register/Login) */
+
+.auth-header-logo-container {
+  text-align: center;
+  margin-bottom: 30px;
+
+  max-width: 400px;
+}
+
+.auth-header-logo-container .auth-logo-main {
+  width: 90px;
+  height: auto;
+  display: block; /* Agar margin auto bekerja */
+  margin: 0 auto 10px auto; /* Menengahkan gambar (walaupun text-align sudah melakukannya) */
+}
+
+.auth-header-logo-container h2 {
+  color: var(--color-dark);
+  font-size: 1.8em;
+}
+
+/* ... (lanjutkan ke .auth-form-card) ... */
+
+.auth-form-card {
+  background-color: var(--color-dark); /* Kotak Form Cokelat Tua */
+  padding: 35px;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 12px; /* Lebih rounded */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Bayangan kuat */
+}
+
+.auth-form-card h3 {
+  color: var(--color-light); /* Judul dalam form */
+  font-size: 1.6em;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-group {
+  margin-bottom: 20px;
+  padding: 0;
+  border-top: none; /* Hilangkan border antar field */
+}
+
+.form-group label {
+  font-weight: 400;
+  color: var(--color-light);
+  margin-bottom: 8px;
+  font-size: 0.9em;
+}
+.form-group input {
+  width: 100%;
+  padding: 14px; /* Input lebih tebal */
+  border: 1px solid transparent;
+  border-radius: 8px; /* Lebih rounded */
+  background-color: var(--color-light); /* Warna Input Field (Cokelat muda) */
+  font-size: 16px;
+  color: var(--color-dark);
+  transition: border-color 0.3s;
+}
+.form-group input:focus {
+  border-color: var(--color-medium); /* Border berwarna saat fokus */
+  outline: none;
+  box-shadow: 0 0 5px rgba(160, 122, 81, 0.5);
+}
+
+.password-toggle {
+  right: 15px;
+  color: var(--color-medium);
+}
+.forgot-password-link {
+  color: var(--color-light);
+  font-size: 0.85em;
+}
+
+.btn-register-form {
+  width: 80%;
+
+  display: block;
+  margin: 25px auto 10px auto;
+
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer; /* Pastikan ada cursor pointer */
+  transition: background-color 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.password-input-group {
+  /* 1. MENGGUNAKAN FLEX/RELATIVE POSITIONING */
+  position: relative; /* Wajib! Agar password-toggle absolute dihitung dari sini */
+  display: flex;
+  align-items: center;
+}
+
+.password-input-group input {
+  /* 2. MEMBERI RUANG PADA INPUT UNTUK ICON */
+  width: 100%;
+  padding-right: 40px; /* Tambahkan padding di kanan agar icon tidak menimpa teks */
+  /* ... kode input lainnya ... */
+}
+
+.password-toggle {
+  /* 3. ABSOLUTE POSITIONING UNTUK MELETAKKAN ICON DI DALAM INPUT */
+  position: absolute; /* Wajib! Meletakkan elemen di atas input */
+  right: 15px; /* Posisikan 15px dari kanan container */
+  cursor: pointer;
+  color: var(--color-medium);
+  font-size: 1.1em;
+  z-index: 10; /* Pastikan ikon di atas input field */
+}
+
+.btn-register-form:hover {
+  background-color: white;
+}
+
+.login-prompt {
+  color: var(--color-light);
+  margin-top: 20px;
+}
+.login-prompt a {
+  color: var(--color-medium);
+}
+/* --- FOOTER --- */
+/* ... kode footer lainnya ... */
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+.footer-logo img {
+  height: 60px;
+}
+.alamat-info h3 {
+  color: white;
+  margin-bottom: 10px;
+}
+.social-media p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.social-icons a {
+  color: white;
+  font-size: 1.5em;
+  margin-right: 15px;
+  transition: color 0.3s;
+}
+.social-icons a:hover {
+  color: #d1b899;
+}
+
+/* ... kode footer lainnya ... */
+
+/* ================================================= */
+/* 7. FOOTER */
+/* ================================================= */
+
+#kontak,
+.auth-page-footer {
+  background-color: var(--color-dark);
+  padding: 40px 5%;
+}
+.footer-content {
+  align-items: center;
+}
+.social-icons a {
+  font-size: 1.8em;
+  margin-right: 20px;
+}
+
+/* ================================================= */
+/* 8. MEDIA QUERIES (RESPONSIVE */
+/* ================================================= */
+
+@media (max-width: 992px) {
+  /* Penyesuaian Tablet/Kecil Desktop */
+  .kamar-section .content-container {
+    flex-direction: column-reverse;
+    gap: 40px;
+    text-align: center;
+  }
+  .kamar-info,
+  .kamar-image-placeholder {
+    max-width: 100%;
+  }
+  .kamar-info h3 {
+    font-size: 2.2em;
+  }
+}
+
+@media (max-width: 768px) {
+  /* --- Mobile Navigation Fixes --- */
+  .logo {
+    display: none !important;
+  }
+  .open-toggle {
+    display: block !important;
+  }
+
+  /* --- General Mobile Adjustments --- */
+  .hero-text h1 {
+    font-size: 2.5em;
+  }
+  .fasilitas-cards {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .fasilitas-cards .card {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* Footer Mobile */
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-logo,
+  .alamat-info,
+  .social-media {
+    margin-bottom: 20px;
+  }
+  .footer-logo img {
+    height: 50px;
+  }
+
+  /* Auth Mobile */
+  .auth-page-container {
+    padding: 20px 0;
+  }
+  .auth-header-logo-container h2 {
+    font-size: 1.5em;
+  }
+  .auth-form-card {
+    padding: 30px 20px;
+    max-width: 350px;
+  }
+}

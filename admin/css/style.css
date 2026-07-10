@@ -1,0 +1,112 @@
+:root {
+  --primary-brown: #3e2723; /* Coklat Tua (Kopi) - Warna Utama */
+  --secondary-brown: #5d4037; /* Coklat Sedang - Hover */
+  --accent-brown: #8d6e63; /* Coklat Susu - Aksen */
+  --text-light: #d7ccc8; /* Teks Terang */
+  --bg-crem: #efebe9; /* Background Halaman */
+}
+
+body {
+  background-color: var(--bg-crem);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+#sidebar-wrapper {
+  min-height: 100vh;
+  margin-left: -15rem;
+  -webkit-transition: margin 0.25s ease-out;
+  -moz-transition: margin 0.25s ease-out;
+  -o-transition: margin 0.25s ease-out;
+  transition: margin 0.25s ease-out;
+
+  background-color: var(--primary-brown);
+  color: white;
+}
+
+#sidebar-wrapper .sidebar-heading {
+  padding: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #fff;
+  border-bottom: 1px solid var(--secondary-brown);
+  letter-spacing: 1px;
+}
+
+#sidebar-wrapper .list-group {
+  width: 15rem;
+}
+
+.list-group-item {
+  background-color: transparent;
+  color: var(--text-light);
+  border: none;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+}
+
+.list-group-item:hover {
+  background-color: var(--secondary-brown) !important;
+  color: #fff !important;
+  padding-left: 25px;
+  transition: all 0.3s;
+}
+
+.list-group-item.active {
+  background-color: var(--bg-crem) !important;
+  color: var(--primary-brown) !important;
+  font-weight: bold;
+  border-left: 6px solid var(--accent-brown);
+  border-radius: 4px 0 0 4px;
+}
+
+.sidebar-group-title {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+#page-content-wrapper {
+  min-width: 100vw;
+}
+
+.text-brown {
+  color: var(--primary-brown) !important;
+}
+
+.bg-brown {
+  background-color: var(--primary-brown) !important;
+  color: white;
+}
+
+.btn-brown {
+  background-color: var(--primary-brown);
+  color: white;
+  border: none;
+}
+.btn-brown:hover {
+  background-color: var(--secondary-brown);
+  color: white;
+}
+
+/* Card Efek Timbul */
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* --- RESPONSIVE (HP & TABLET) --- */
+@media (min-width: 768px) {
+  #sidebar-wrapper {
+    margin-left: 0;
+  }
+  #page-content-wrapper {
+    min-width: 0;
+    width: 100%;
+  }
+}
